@@ -55,6 +55,7 @@
             "loc.d1": "협재 · 곽지 해수욕장", "loc.d2": "제주국제공항", "loc.d3": "모디카 (카페)", "loc.d4": "우무 (한림점)",
       "loc.naver": "네이버 지도", "loc.kakao": "카카오맵", "loc.google": "Google 지도",
       "loc.note": "숲으로 둘러싸여 주변에 상점이 많지 않습니다. 오는 길에 장을 보고 들어오시면 더 여유로운 하루가 됩니다.",
+      "loc.seo": "안도풀빌라는 제주시 한림읍 상대리 숲속에 자리한 제주 독채 풀빌라입니다. 협재·곽지 해수욕장과 금능해변까지 차로 10분, 제주공항에서 40분 거리의 한림 풀빌라로, 전용 온수풀과 2층 자쿠지, 불멍 화로와 바비큐 시설을 갖춰 하루 한 팀만 머무는 프라이빗 스테이를 원하는 가족·친구 여행에 잘 맞습니다.",
       "book.lbl": "RESERVATION", "book.title": "예약 안내",
       "book.lead": "하루 한 팀만 머무는 독채입니다. 원하시는 날짜의 예약 가능 여부와 요금은 아래 채널에서 바로 확인하실 수 있습니다.",
       "book.rv": "후기 219개", "book.super": "슈퍼호스트 · 게스트 선호", "book.rv2": "리뷰 17개",
@@ -116,6 +117,7 @@
             "loc.d1": "Hyeopjae · Gwakji beach", "loc.d2": "Jeju Intl. Airport", "loc.d3": "Modica (café)", "loc.d4": "Umu (Hallim)",
       "loc.naver": "Naver Map", "loc.kakao": "Kakao Map", "loc.google": "Google Maps",
       "loc.note": "The villa sits in the forest with few shops nearby. Pick up groceries on the way and the day unfolds more easily.",
+      "loc.seo": "Ando Pool Villa is a private detached pool villa in the forest of Sangdae-ri, Hallim-eup, Jeju. Hyeopjae and Gwakji beaches and Geumneung beach are about 10 minutes away by car, and Jeju Airport about 40 minutes. With a heated private pool, a second-floor jacuzzi, a fire pit and BBQ, it suits families and friends looking for a one-group-a-day private stay in western Jeju.",
       "book.lbl": "RESERVATION", "book.title": "Reservation",
       "book.lead": "The whole villa is yours, one party a day. Check availability and rates for your dates on any of the channels below.",
       "book.rv": "219 reviews", "book.super": "Superhost · Guest favourite", "book.rv2": "17 reviews",
@@ -177,6 +179,7 @@
             "loc.d1": "挟才・郭支ビーチ", "loc.d2": "済州国際空港", "loc.d3": "モディカ（カフェ）", "loc.d4": "ウム（翰林）",
       "loc.naver": "Naverマップ", "loc.kakao": "カカオマップ", "loc.google": "Googleマップ",
       "loc.note": "森に囲まれ周辺に店は多くありません。道中で買い物をしてからお越しになると、よりゆったりとした一日になります。",
+      "loc.seo": "安道プールヴィラは済州・翰林邑上大里の森に佇む1棟貸しのプールヴィラです。挾才・郭支海水浴場、金陵海水浴場まで車で約10分、済州空港から約40分。通年利用の専用温水プール、2階のジャグジー、バーベキューと焚き火を備え、1日1組限定のプライベートステイを求めるご家族やご友人におすすめです。",
       "book.lbl": "RESERVATION", "book.title": "予約のご案内",
       "book.lead": "1日1組限定の一棟貸しです。ご希望日の空室と料金は下記のチャネルからすぐにご確認いただけます。",
       "book.rv": "口コミ219件", "book.super": "スーパーホスト・ゲスト人気", "book.rv2": "口コミ17件",
@@ -238,6 +241,7 @@
             "loc.d1": "挟才·郭支海水浴场", "loc.d2": "济州国际机场", "loc.d3": "Modica（咖啡）", "loc.d4": "Umu（翰林店）",
       "loc.naver": "Naver 地图", "loc.kakao": "Kakao 地图", "loc.google": "Google 地图",
       "loc.note": "别墅被森林环绕，周边商店不多。来路上顺便采购，会让一天更加从容。",
+      "loc.seo": "安道泳池别墅坐落于济州翰林邑上大里的森林中，是一栋独立泳池别墅。距挟才、郭支海水浴场与金陵海水浴场车程约10分钟，距济州机场约40分钟。设有四季专用温水泳池、二楼按摩浴缸、烧烤与篝火设施，适合想要一天只接待一组客人的私享住宿的家庭与朋友。",
       "book.lbl": "RESERVATION", "book.title": "预订须知",
       "book.lead": "一天只接待一组客人的独栋别墅。所需日期的空房与价格，可在以下渠道立即确认。",
       "book.rv": "219条评价", "book.super": "超赞房东·房客最爱", "book.rv2": "17条评价",
@@ -250,7 +254,7 @@
   };
 
   var META = {
-    ko: { title: "안도풀빌라 · ANDO POOL VILLA — 제주 한림 숲속 프라이빗 독채 풀빌라", html: "ko" },
+    ko: { title: "안도풀빌라 | 제주 한림 프라이빗 독채 풀빌라 · 온수풀 · 자쿠지", html: "ko" },
     en: { title: "Ando Pool Villa — Private forest pool villa in Hallim, Jeju", html: "en" },
     ja: { title: "安道プールヴィラ — 済州・翰林の森のプライベートプールヴィラ", html: "ja" },
     zh: { title: "安道泳池别墅 — 济州翰林森林中的私享泳池别墅", html: "zh" }
