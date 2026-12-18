@@ -269,6 +269,9 @@ section[id]{scroll-margin-top:calc(var(--head) + 10px)}
 .foot a:hover{color:var(--paper)}
 .foot li{line-height:2.1}
 .foot .legal{margin-top:34px;padding-top:22px;border-top:1px solid var(--line-d);font-size:11.5px;line-height:1.9;color:rgba(244,241,233,.42);display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
+.foot .today{display:inline-flex;align-items:baseline;gap:4px;letter-spacing:.02em}
+.foot .today[hidden]{display:none}
+.foot .today b{font-weight:400;color:rgba(244,241,233,.72);font-variant-numeric:tabular-nums}
 
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:100;background:rgba(8,10,8,.96);display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vw,48px);opacity:0;visibility:hidden;transition:.35s}
@@ -666,6 +669,7 @@ section[id]{scroll-margin-top:calc(var(--head) + 10px)}
     </div>
     <div class="legal">
       <span>© <span id="yr">2026</span> ANDO POOL VILLA. All rights reserved.</span>
+      <span class="today" id="todayVisits" hidden><span data-i="foot.todayPre">오늘</span> <b id="todayCount">—</b><span data-i="foot.todayPost">명 방문</span></span>
       <span data-i="foot.team">제주 한림 · 하루 한 팀 프라이빗 독채</span>
     </div>
   </div>
@@ -834,6 +838,6 @@ section[id]{scroll-margin-top:calc(var(--head) + 10px)}
   document.addEventListener("visibilitychange", function () { document.hidden ? stop() : start(); });
 })();
 </script>
-<script src="app.js?v=20261218g"></script>
+<script src="app.js?v=20261218h"></script>
 </body>
 </html>

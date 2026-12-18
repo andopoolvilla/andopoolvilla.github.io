@@ -72,7 +72,8 @@
       "book.global": "해외 결제 · 다국어 지원", "book.go": "예약하기", "book.call": "전화 문의",
       "book.insta": "인스타그램 @ando_poolvilla",
       "foot.addr": "제주특별자치도 제주시 한림읍 한상로 116-6", "foot.lic": "농어촌민박사업 허가 제주 한림읍 제962호",
-      "foot.menu": "MENU", "foot.connect": "CONNECT", "foot.team": "제주 한림 · 하루 한 팀 프라이빗 독채"
+      "foot.menu": "MENU", "foot.connect": "CONNECT", "foot.team": "제주 한림 · 하루 한 팀 프라이빗 독채",
+      "foot.todayPre": "오늘", "foot.todayPost": "명 방문"
     },
     en: {
       "nav.about": "Ando", "nav.water": "Water", "nav.rooms": "Spaces", "nav.amen": "Amenities",
@@ -143,7 +144,8 @@
       "book.global": "International payment · 4 languages", "book.go": "Book now", "book.call": "Call us",
       "book.insta": "Instagram @ando_poolvilla",
       "foot.addr": "116-6 Hansang-ro, Hallim-eup, Jeju-si, Jeju-do, Korea", "foot.lic": "Rural homestay licence, Hallim-eup, Jeju No. 962",
-      "foot.menu": "MENU", "foot.connect": "CONNECT", "foot.team": "Hallim, Jeju · one private villa a day"
+      "foot.menu": "MENU", "foot.connect": "CONNECT", "foot.team": "Hallim, Jeju · one private villa a day",
+      "foot.todayPre": "Today", "foot.todayPost": " visitors"
     },
     ja: {
       "nav.about": "安道", "nav.water": "水", "nav.rooms": "空間", "nav.amen": "設備",
@@ -214,7 +216,8 @@
       "book.global": "海外決済・4言語対応", "book.go": "予約する", "book.call": "電話でのお問い合わせ",
       "book.insta": "Instagram @ando_poolvilla",
       "foot.addr": "済州特別自治道 済州市 翰林邑 ハンサンロ 116-6", "foot.lic": "農漁村民宿業許可 済州 翰林邑 第962号",
-      "foot.menu": "MENU", "foot.connect": "CONNECT", "foot.team": "済州 翰林・1日1組のプライベートヴィラ"
+      "foot.menu": "MENU", "foot.connect": "CONNECT", "foot.team": "済州 翰林・1日1組のプライベートヴィラ",
+      "foot.todayPre": "本日", "foot.todayPost": "名が訪問"
     },
     zh: {
       "nav.about": "安道", "nav.water": "水", "nav.rooms": "空间", "nav.amen": "设施",
@@ -285,7 +288,8 @@
       "book.global": "海外支付·多语言", "book.go": "立即预订", "book.call": "电话咨询",
       "book.insta": "Instagram @ando_poolvilla",
       "foot.addr": "韩国济州特别自治道济州市翰林邑韩上路 116-6", "foot.lic": "农渔村民宿业许可 济州 翰林邑 第962号",
-      "foot.menu": "MENU", "foot.connect": "CONNECT", "foot.team": "济州翰林·一天一组的私享独栋"
+      "foot.menu": "MENU", "foot.connect": "CONNECT", "foot.team": "济州翰林·一天一组的私享独栋",
+      "foot.todayPre": "今日", "foot.todayPost": "人访问"
     }
   };
 
@@ -436,4 +440,33 @@
   /* year */
   var yr = document.getElementById("yr");
   if (yr) yr.textContent = new Date().getFullYear();
+
+  /* today visitors — Abacus (free, no login), one key per KST day so it resets at midnight.
+     A running total can be added the same way with key "total" (abacus.jasoncameron.dev/hit/<ns>/total). */
+  (function () {
+    var box = document.getElementById("todayVisits");
+    var num = document.getElementById("todayCount");
+    if (!box || !num || typeof fetch !== "function") return;
+    var NS = "andopoolvilla.github.io";
+    var API = "https://abacus.jasoncameron.dev";
+    function countUrl(action, key) { return API + "/" + action + "/" + NS + "/" + key; }
+    var kst = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+    var key = "today-" + kst;
+    var ssKey = "ando-today-" + kst;
+    var counted = false;
+    try { counted = sessionStorage.getItem(ssKey) === "1"; } catch (e) {}
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 3500);
+    fetch(countUrl(counted ? "get" : "hit", key), { cache: "no-store", signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { if (!r.ok) throw new Error("counter " + r.status); return r.json(); })
+      .then(function (d) {
+        clearTimeout(timer);
+        var v = d && (typeof d.value === "number" ? d.value : parseInt(d.value, 10));
+        if (typeof v !== "number" || !isFinite(v)) throw new Error("bad counter value");
+        if (!counted) { try { sessionStorage.setItem(ssKey, "1"); } catch (e) {} }
+        num.textContent = String(v);
+        box.hidden = false;
+      })
+      .catch(function () { clearTimeout(timer); });
+  })();
 })();
