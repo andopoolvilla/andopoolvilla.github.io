@@ -38,7 +38,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif+KR:wght@300;400&family=Noto+Serif+JP:wght@300;400&family=Noto+Serif+SC:wght@300;400&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="images/pool-day.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="images/hero-wall.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="images/pool-day.jpg">
 <style>
 :root{
   --ink:#12150F;
@@ -125,8 +126,9 @@ ul{list-style:none;padding:0}
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;isolation:isolate;padding-top:calc(var(--head) + env(safe-area-inset-top) + 30px)}
 .hero-media{position:absolute;inset:0;z-index:-2;overflow:hidden;background:var(--ink)}
-.hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;transform:scale(1.04);animation:heroIn 2.2s cubic-bezier(.2,.7,.2,1) both}
-@keyframes heroIn{to{transform:scale(1)}}
+.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;opacity:0;transform:scale(1.05);transition:opacity 1.6s ease,transform 9s linear;will-change:opacity,transform}
+.hero-media img.is-on{opacity:1;transform:scale(1)}
+.hero-media img[data-pos="50 50"]{object-position:50% 50%}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,13,10,.62) 0%,rgba(10,13,10,.28) 26%,rgba(10,13,10,.34) 52%,rgba(10,13,10,.72) 80%,rgba(10,13,10,.9) 100%)}
 .hero-in{position:relative;z-index:2;padding-bottom:clamp(18px,3vh,44px)}
 .eyebrow{font-size:10.5px;letter-spacing:.36em;text-transform:uppercase;color:rgba(255,255,255,.8)}
@@ -178,6 +180,15 @@ ul{list-style:none;padding:0}
 .card h3{font-family:var(--serif);font-weight:300;font-size:clamp(21px,2.4vw,26px);letter-spacing:.02em}
 .card .en{display:block;font-family:var(--sans);font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--moss-l);margin-top:8px}
 .card p{margin-top:14px;font-size:14.5px;line-height:1.95;color:rgba(244,241,233,.76)}
+
+/* privacy wall */
+.wall-band{position:relative;overflow:hidden;margin-top:clamp(34px,4.6vw,64px);background:var(--concrete)}
+.wall-band img{display:block;width:100%;height:clamp(300px,54vw,620px);object-fit:cover;object-position:50% 52%;transition:transform 1.3s cubic-bezier(.2,.7,.2,1)}
+.wall-band:hover img{transform:scale(1.03)}
+.wall-band figcaption{position:absolute;left:0;bottom:0;background:var(--ink);color:var(--paper);font-size:10px;letter-spacing:.26em;text-transform:uppercase;padding:12px 18px}
+.wall-facts{display:flex;flex-wrap:wrap;gap:clamp(16px,3vw,40px);margin-top:clamp(22px,3vw,32px);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
+.wall-facts span{display:inline-flex;align-items:center;gap:10px}
+.wall-facts span::before{content:"";width:5px;height:5px;border:1px solid var(--moss);transform:rotate(45deg);flex:0 0 auto}
 
 /* rooms */
 .rooms{display:grid;grid-template-columns:1fr;gap:clamp(14px,2vw,20px);margin-top:clamp(34px,4.5vw,60px)}
@@ -271,7 +282,7 @@ section[id]{scroll-margin-top:calc(var(--head) + 10px)}
 /* reveal */
 .rv{opacity:0;transform:translateY(22px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero-media img{animation:none}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero-media img{transition:none;opacity:0;transform:none}.hero-media img.is-on{opacity:1}}
 
 /* mobile tweaks */
 @media(max-width:980px){
@@ -338,8 +349,11 @@ section[id]{scroll-margin-top:calc(var(--head) + 10px)}
 
   <!-- HERO -->
   <section class="hero">
-    <div class="hero-media">
-      <img src="images/pool-day.jpg" alt="제주 한림 안도풀빌라 전용 온수풀과 노출 콘크리트 독채 외관" loading="eager" decoding="async" fetchpriority="high" width="1500" height="998">
+    <div class="hero-media" id="heroMedia">
+      <img class="is-on" src="images/hero-wall.jpg" alt="제주 한림 안도풀빌라 입구 방향의 5미터 콘크리트 옹벽과 정문" data-pos="50 50" loading="eager" decoding="async" fetchpriority="high" width="1500" height="997">
+      <img src="images/pool-day.jpg" alt="제주 한림 안도풀빌라 전용 온수풀과 노출 콘크리트 독채 외관" loading="lazy" decoding="async" width="1500" height="998">
+      <img src="images/hero-dusk.jpg" alt="해질녘 옹벽 위로 불을 밝힌 안도풀빌라 전경" loading="lazy" decoding="async" width="1500" height="997">
+      <img src="images/night-house.jpg" alt="밤의 안도풀빌라 독채 외관" loading="lazy" decoding="async" width="1500" height="2255">
     </div>
     <div class="hero-in wrap">
       <div class="eyebrow"><span data-i="hero.eyebrow">JEJU · HALLIM · PRIVATE POOL VILLA</span></div>
@@ -411,6 +425,27 @@ section[id]{scroll-margin-top:calc(var(--head) + 10px)}
           </div>
         </article>
       </div>
+    </div>
+  </section>
+
+  <!-- PRIVACY WALL -->
+  <section class="sect tint" id="wall">
+    <div class="wrap">
+      <div class="rv">
+        <div class="lbl" data-i="wall.lbl">THE WALL · PRIVACY</div>
+        <h2 class="h2" data-i="wall.title">5미터 옹벽이 만드는 완전한 프라이버시</h2>
+        <p class="lead" data-i="wall.p1">안도풀빌라의 사방은 5미터 높이의 노출 콘크리트 옹벽으로 둘러싸여 있습니다. 담 하나로 마을 길과 이웃의 창을 가리고, 안쪽에는 하늘과 숲만 남깁니다.</p>
+        <p class="lead" data-i="wall.p2">그래서 온수풀에 몸을 담근 동안에는 시선을 의식할 일이 없습니다. 수영복 차림으로 마당을 걷고, 밤늦도록 불멍을 하고, 자쿠지에서 오래 이야기해도 누가 볼까 마음을 쓰지 않아도 되는 것 — 안도를 프라이빗 독채라고 부르는 이유입니다.</p>
+        <div class="wall-facts">
+          <span data-i="wall.f1">옹벽 높이 5m</span>
+          <span data-i="wall.f2">외부와 완전히 차단된 마당</span>
+          <span data-i="wall.f3">하루 한 팀 독채</span>
+        </div>
+      </div>
+      <figure class="wall-band rv">
+        <img src="images/hero-wall.jpg" alt="안도풀빌라를 둘러싼 5미터 높이의 노출 콘크리트 옹벽과 정문" loading="lazy" decoding="async" data-lb width="1500" height="997">
+        <figcaption data-i="wall.cap">5M CONCRETE RETAINING WALL</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -524,8 +559,8 @@ section[id]{scroll-margin-top:calc(var(--head) + 10px)}
           <div class="dist">
             <div><b>10<span style="font-size:14px"> min</span></b><span data-i="loc.d1">협재 · 곽지 해수욕장</span></div>
             <div><b>40<span style="font-size:14px"> min</span></b><span data-i="loc.d2">제주국제공항</span></div>
-            <div><b>1.8<span style="font-size:14px"> km</span></b><span data-i="loc.d3">모디카 (카페)</span></div>
-            <div><b>2.8<span style="font-size:14px"> km</span></b><span data-i="loc.d4">우무 (한림점)</span></div>
+            <div><b>30<span style="font-size:14px"> min</span></b><span data-i="loc.d3">오설록 티 뮤지엄</span></div>
+            <div><b>15<span style="font-size:14px"> min</span></b><span data-i="loc.d4">월령포구</span></div>
           </div>
           <div class="maplinks">
             <a href="https://map.naver.com/p/entry/place/1796594514" target="_blank" rel="noopener" data-i="loc.naver">네이버 지도</a>
@@ -767,6 +802,26 @@ section[id]{scroll-margin-top:calc(var(--head) + 10px)}
   ]
 }
 </script>
-<script src="app.js?v=20261217b"></script>
+<script>
+/* hero slideshow */
+(function () {
+  var m = document.getElementById("heroMedia");
+  if (!m) return;
+  var imgs = m.querySelectorAll("img");
+  if (imgs.length < 2) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var i = 0, timer = null, INTERVAL = 6500;
+  function next() {
+    imgs[i].classList.remove("is-on");
+    i = (i + 1) % imgs.length;
+    imgs[i].classList.add("is-on");
+  }
+  function start() { if (!timer) timer = setInterval(next, INTERVAL); }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  start();
+  document.addEventListener("visibilitychange", function () { document.hidden ? stop() : start(); });
+})();
+</script>
+<script src="app.js?v=20261218a"></script>
 </body>
 </html>
